@@ -537,6 +537,50 @@
   .nan-table.kinship-table td { width: auto; text-align: left; white-space: normal; padding: 4px 8px; }
   .nan-table.kinship-table td:nth-child(2),
   .nan-table.kinship-table td:nth-child(4) { white-space: nowrap; }
+  .nan-table.pattern-table {
+    width: 28.2em;
+    table-layout: fixed;
+    margin: 8px 0 10px 4em;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .nan-table.pattern-table th,
+  .nan-table.pattern-table td {
+    width: auto;
+    border: none;
+    padding: 4px 0.9em;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    background: transparent;
+  }
+  .nan-table.pattern-table tr:first-child th {
+    font-weight: bold;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+  }
+  .nan-table.pattern-table tr:last-child td {
+    border-bottom: 1px solid #333;
+  }
+  .nan-table.pattern-table th:nth-child(1),
+  .nan-table.pattern-table td:nth-child(1) {
+    width: 10.4em;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+  }
+  .nan-table.pattern-table th:nth-child(3),
+  .nan-table.pattern-table td:nth-child(3) {
+    width: 13.6em;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+  }
+  .nan-table.pattern-table th:nth-child(2),
+  .nan-table.pattern-table td:nth-child(2) {
+    width: 4.2em;
+    padding: 4px 0;
+    border: none;
+  }
   .nan-table.time-table { margin-left: 0; width: 100%; }
   .nan-table.time-table td { text-align: center; vertical-align: middle; white-space: nowrap; font-size: 12.5px; padding: 4px 3px; }
   .nan-table.time-table .zh-bold { display: block; font-weight: bold; }
