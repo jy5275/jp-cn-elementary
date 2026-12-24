@@ -417,6 +417,7 @@
   .kanren-row .zh {
     color: #444;
     font-size: 12.6px;
+    font-weight: bold;
     white-space: nowrap;
   }
 
@@ -478,6 +479,55 @@
   }
   .nan-table td:nth-child(1) { width: 110px; white-space: nowrap; }
   .nan-table td:nth-child(2) { width: 115px; text-align: center; white-space: nowrap; }
+  .nan-table.notice-table { table-layout: fixed; }
+  .nan-table.notice-table td { width: 25%; text-align: center; }
+  .nan-table.parts-table {
+    width: 100%;
+    margin-left: 0;
+    table-layout: fixed;
+  }
+  .nan-table.parts-table td {
+    text-align: center;
+    white-space: nowrap;
+    padding: 4px 6px;
+  }
+  .nan-table.parts-table td:nth-child(1) { width: 33%; }
+  .nan-table.parts-table td:nth-child(2) { width: 34%; }
+  .nan-table.parts-table td:nth-child(3) { width: 33%; }
+  .nan-table.parts-table tr:not(:first-child) td:last-child { border-left: 1px dashed #999; }
+  .nan-table.fee-table {
+    width: 100%;
+    margin-left: 0;
+    table-layout: fixed;
+  }
+  .nan-table.fee-table td {
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .nan-table.fee-table td:nth-child(1) {
+    width: 92px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .nan-table.fee-table td:nth-child(2) {
+    width: auto;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .nan-table.fee-table .fee-item {
+    display: inline-block;
+    margin-right: 1.1em;
+  }
+  .nan-table.fee-table .fee-item:last-child { margin-right: 0; }
+  .tbl-zh { margin-left: 0.6em; }
+  .nan-table.adj-table { width: auto; margin-left: auto; margin-right: auto; }
+  .nan-table.adj-table td { text-align: center; }
+  .nan-table.adj-table tr:first-child td { width: auto; background: #e8e8e8; }
+  .nan-table.adj-table tr:first-child td:nth-child(2) { width: 30px; border: none; background: transparent; }
+  .nan-table.adj-table tr:not(:first-child) td:nth-child(1),
+  .nan-table.adj-table tr:not(:first-child) td:nth-child(2) { width: 85px; }
+  .nan-table.adj-table tr:not(:first-child) td:nth-child(3) { width: 30px; padding: 4px 2px; }
+  .nan-table.adj-table tr:not(:first-child) td:nth-child(4) { width: 120px; }
   .nan-table.num-table { margin-left: 0; width: 100%; }
   .nan-table.num-table td { width: auto; text-align: left; white-space: nowrap; }
   .nan-table.num-table td:nth-child(odd) { width: 48px; text-align: center; }
@@ -539,28 +589,55 @@
     line-height: 1.65;
   }
 
+  /* 「注意」标签与正文分两列，正文换行与首行文字左对齐 */
+  .grammar-note:has(> .exp-tag-dark:first-child),
+  .exp-body:has(> .exp-tag-dark:first-child),
+  .sub-exp-body:has(> .exp-tag-dark:first-child) {
+    position: relative;
+    text-indent: 0;
+    margin-left: 1.1em;
+    padding-left: 3.3em;
+  }
+  .grammar-note > .exp-tag-dark:first-child,
+  .exp-body > .exp-tag-dark:first-child,
+  .sub-exp-body > .exp-tag-dark:first-child {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    margin-right: 0;
+  }
+
   /* 应用课文（逐行、无表格、无中文参考译文） */
   .ouyou-header {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 4px 0 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "badge intro"
+      "title intro";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 2px;
+    background: #d8d8d8;
+    padding: 10px 16px;
+    margin: 4px 0 14px;
   }
   .ouyou-header .section-badge {
+    grid-area: badge;
+    justify-self: start;
     margin: 0;
-    flex-shrink: 0;
   }
   .ouyou-title {
-    font-size: 19px;
+    grid-area: title;
+    font-size: 20px;
     font-weight: bold;
     margin: 0;
-    line-height: 1.75;
-    flex-shrink: 0;
+    line-height: 1.5;
   }
   .scene-intro {
-    flex: 1;
+    grid-area: intro;
+    align-self: center;
     font-size: 13.5px;
-    color: #333;
+    color: #222;
     margin: 0;
     line-height: 1.75;
   }
@@ -725,7 +802,7 @@
     }
     .page:last-child { page-break-after: auto; }
     .hl, .hl.hl-punc::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .lesson-num, .section-badge, .dialogue-tag {
+    .lesson-num, .section-badge, .dialogue-tag, .ouyou-header {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
