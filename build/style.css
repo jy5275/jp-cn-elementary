@@ -1,0 +1,868 @@
+
+  :root {
+    --ink: #1a1a1a;
+    --muted: #555;
+    --line: #ccc;
+    --dark-bar: #333;
+    --shade: #e2e2e2;
+    --shade-strong: #d0d0d0;
+    --bg: #f6f6f4;
+    --paper: #fff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  /* 顶部工具栏（打印时自动隐藏） */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #222;
+    color: #fff;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .toolbar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toolbar button {
+    background: #444;
+    color: #fff;
+    border: 1px solid #666;
+    border-radius: 4px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .toolbar button:hover { background: #5a5a5a; }
+
+  /* 纸张容器 */
+  .book {
+    max-width: 820px;
+    margin: 20px auto 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .page {
+    background: var(--paper);
+    padding: 34px 44px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border: 1px solid #e5e5e5;
+    position: relative;
+  }
+
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-bottom: 1px solid #999;
+    padding-bottom: 4px;
+    margin-bottom: 20px;
+  }
+
+  .page-footer {
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px solid #bbb;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .footnotes {
+    margin-bottom: 8px;
+    line-height: 1.75;
+    word-spacing: 1.8em;
+  }
+  .page-num {
+    text-align: right;
+    font-weight: bold;
+    color: #333;
+    font-size: 12px;
+  }
+
+  /* 假名注音 */
+  ruby {
+    ruby-align: center;
+    ruby-position: over;
+  }
+  rt {
+    font-size: 0.52em;
+    font-weight: normal;
+    line-height: 1.1;
+    color: #222;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* 课标题 */
+  .lesson-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 2px solid #222;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .lesson-num {
+    background: #222;
+    color: #fff;
+    padding: 6px 14px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .lesson-title {
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.7;
+  }
+
+  /* 板块标题 */
+  .section-badge {
+    display: inline-block;
+    background: #333;
+    color: #fff;
+    padding: 2px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    margin: 6px 0 14px;
+  }
+  .sub-badge {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 14px 0 8px;
+    padding-left: 8px;
+    border-left: 4px solid #333;
+  }
+
+  /* 基本课文 I */
+  .kihon-list {
+    list-style: none;
+    padding: 14px 20px;
+    margin: 6px 0 18px;
+    background: #ececec;
+    border-radius: 10px;
+  }
+  .kihon-list li {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+  .kihon-list .idx {
+    font-weight: bold;
+    min-width: 1.4em;
+  }
+
+  /* 基本课文 II（按对话聚合、竖条、逐行、无表格、无译文） */
+  .dialogue-group {
+    display: flex;
+    align-items: stretch;
+    margin: 12px 0;
+    gap: 12px;
+  }
+  .dialogue-tag {
+    width: 24px;
+    background: #3a3a3a;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+  .dialogue-lines {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .dialogue-line {
+    margin: 1px 0;
+  }
+  .speaker {
+    display: inline-block;
+    min-width: 2em;
+    font-weight: bold;
+  }
+
+  /* 语法解释：黑框占位词 + 纵向对齐 */
+  .grammar-item {
+    margin: 16px 0 20px;
+  }
+  .grammar-head {
+    font-size: 15.5px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+  .grammar-head.multi {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35em;
+  }
+  .grammar-head.multi .gh-num {
+    flex-shrink: 0;
+  }
+  .grammar-head.multi .gh-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .grammar-head.multi .gh-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 1.4em;
+    justify-content: start;
+  }
+  .gbox {
+    display: inline-block;
+    border: 1.5px solid #1a1a1a;
+    padding: 0 6px;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.35;
+    font-weight: bold;
+    background: #fff;
+  }
+  .grammar-note {
+    margin: 4px 0 8px 18px;
+    font-size: 13.8px;
+    line-height: 1.65;
+  }
+  .ex-table {
+    border-collapse: collapse;
+    margin: 6px 0 4px 18px;
+    width: auto;
+    max-width: calc(100% - 18px);
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .ex-table td {
+    padding: 2px 6px 2px 0;
+    vertical-align: baseline;
+    border: none;
+    white-space: nowrap;
+  }
+  .ex-table td.marker { width: 1.2em; color: #333; padding-right: 4px; }
+  .ex-table td.marker.pair-gap { padding-left: 2.2em; }
+  .ex-table td.pt {
+    text-align: center;
+    padding: 0 3px;
+  }
+  .ex-table td.r {
+    text-align: right;
+  }
+  .ex-table td.stem {
+    text-align: right;
+    padding-right: 0;
+  }
+  .ex-table td.hl-cell {
+    text-align: left;
+    padding-left: 0;
+    padding-right: 6px;
+  }
+  .ex-table td.hl-cell .hl {
+    padding-left: 2px;
+  }
+  .ex-table td.zh {
+    white-space: normal;
+    color: #333;
+    font-size: 13px;
+    padding-left: 10px;
+    line-height: 1.55;
+  }
+  /* 语法解释：按原书缩进 */
+  .grammar-page .grammar-note {
+    margin-left: 0;
+    text-indent: 2em;
+  }
+  .grammar-page .ex-table {
+    margin-left: 4em;
+    max-width: calc(100% - 4em);
+  }
+  .grammar-page .ex-table:has(.ex-zh-row) {
+    width: calc(100% - 4em);
+  }
+  .grammar-page .ex-table:has(.ex-zh-row) tr:not(.ex-zh-row) td:last-child {
+    width: 100%;
+  }
+  .grammar-page .ex-zh-row td.zh {
+    text-align: right;
+    padding-right: 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .grammar-page .ex-eg {
+    margin-left: 4em;
+  }
+  .grammar-page .ex-ans {
+    margin-left: 5.5em;
+  }
+  .grammar-page .ex-para {
+    margin-left: 0;
+    text-indent: 2em;
+  }
+  .grammar-page .ex-cont {
+    display: block;
+    margin-left: 1.5em;
+  }
+  .hl {
+    display: inline-block;
+    background: var(--shade-strong);
+    font-weight: bold;
+    padding: 0 4px;
+    border-radius: 2px;
+    line-height: 1.45;
+  }
+  .hl.hl-punc {
+    position: relative;
+    background: transparent;
+    padding-left: 4px;
+    padding-right: 0;
+    z-index: 0;
+  }
+  .hl.hl-punc::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0.45em;
+    background: var(--shade-strong);
+    border-radius: 2px;
+    z-index: -1;
+  }
+  .ex-plain {
+    margin: 4px 0 4px 18px;
+    font-size: 14.5px;
+    line-height: 2.05;
+  }
+  .ex-plain .zh {
+    color: #333;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+  /* 表达及词语讲解：按原书缩进 */
+  .expr-page .exp-body,
+  .expr-page .sub-exp-body {
+    margin-left: 0;
+    text-indent: 2em;
+  }
+  .expr-page .sub-exp {
+    margin-left: 0;
+  }
+  .expr-page .ex-plain {
+    margin-left: 4em;
+    line-height: 1.9;
+  }
+  .expr-page .ex-plain .zh {
+    display: inline;
+  }
+  .ex-plain .zh-line,
+  .expr-page .ex-plain .zh-line,
+  .grammar-page .ex-plain .zh-line {
+    display: block;
+    text-align: right;
+    color: #333;
+    font-size: 13px;
+    margin-left: 0;
+    line-height: 1.55;
+  }
+  .expr-page .ex-cont {
+    display: block;
+    margin-left: 1.5em;
+  }
+
+  /* 关联词语（p. 90） */
+  .kanren-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+    font-size: 13.6px;
+    line-height: 1.95;
+  }
+  .kanren-group {
+    border-top: 1px dotted #aaa;
+    padding-top: 6px;
+    margin-bottom: 10px;
+  }
+  .kanren-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kanren-row .zh {
+    color: #444;
+    font-size: 12.6px;
+    white-space: nowrap;
+  }
+
+  /* 表达及词语讲解 */
+  .exp-item {
+    margin: 14px 0;
+  }
+  .exp-head {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    line-height: 1.8;
+  }
+  .exp-tag {
+    display: inline-block;
+    font-size: 11px;
+    border: 1px solid #555;
+    padding: 0 5px;
+    margin-left: 0;
+    margin-right: 6px;
+    font-weight: normal;
+    vertical-align: middle;
+    line-height: 1.5;
+    text-indent: 0;
+  }
+  .exp-head .exp-tag {
+    margin-left: 6px;
+    margin-right: 0;
+  }
+  .exp-tag-dark {
+    display: inline-block;
+    background: #333;
+    color: #fff;
+    font-size: 11px;
+    padding: 0 5px;
+    margin-right: 6px;
+    font-weight: bold;
+    border-radius: 2px;
+    vertical-align: middle;
+    line-height: 1.5;
+    text-indent: 0;
+  }
+  .exp-body {
+    margin: 2px 0 6px 18px;
+    font-size: 13.8px;
+    line-height: 1.65;
+  }
+  .nan-table {
+    border-collapse: collapse;
+    margin: 8px 0 8px 18px;
+    width: calc(100% - 18px);
+    font-size: 13.8px;
+    line-height: 1.75;
+  }
+  .nan-table td {
+    border: 1px solid #999;
+    padding: 4px 10px;
+    vertical-align: middle;
+  }
+  .nan-table td:nth-child(1) { width: 110px; white-space: nowrap; }
+  .nan-table td:nth-child(2) { width: 115px; text-align: center; white-space: nowrap; }
+  .nan-table.num-table { margin-left: 0; width: 100%; }
+  .nan-table.num-table td { width: auto; text-align: left; white-space: nowrap; }
+  .nan-table.num-table td:nth-child(odd) { width: 48px; text-align: center; }
+  .nan-table.num-table td.empty-cell { border: none; }
+  .nan-table.kinship-table { margin-left: 0; width: 100%; }
+  .nan-table.kinship-table th { border: 1px solid #999; padding: 4px 8px; text-align: center; font-weight: bold; background: #f5f5f5; }
+  .nan-table.kinship-table td { width: auto; text-align: left; white-space: normal; padding: 4px 8px; }
+  .nan-table.kinship-table td:nth-child(2),
+  .nan-table.kinship-table td:nth-child(4) { white-space: nowrap; }
+  .nan-table.time-table { margin-left: 0; width: 100%; }
+  .nan-table.time-table td { text-align: center; vertical-align: middle; white-space: nowrap; font-size: 12.5px; padding: 4px 3px; }
+  .nan-table.time-table .zh-bold { display: block; font-weight: bold; }
+  .calendar-table { margin-left: 0; width: 100%; table-layout: fixed; }
+  .calendar-table th { text-align: center; padding: 4px 2px; font-weight: bold; }
+  .calendar-table td { padding: 0; text-align: center; vertical-align: top; white-space: nowrap; }
+  .calendar-table .cal-num {
+    display: block;
+    background: #bdbdbd;
+    font-weight: bold;
+    line-height: 1.7;
+    padding: 0 2px;
+  }
+  .calendar-table .cal-kana {
+    display: block;
+    font-size: 10.5px;
+    line-height: 1.55;
+    padding: 1px 0;
+    white-space: nowrap;
+  }
+  .month-table td:nth-child(odd) { background: #bdbdbd; font-weight: bold; }
+  .facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 18px;
+    margin: 10px 0 6px;
+    font-size: 13.8px;
+    line-height: 2.05;
+  }
+  .facility-col .facility-group + .facility-group {
+    margin-top: 14px;
+  }
+  .facility-item .zh {
+    font-weight: bold;
+    margin-left: 8px;
+    font-size: 13.2px;
+    color: var(--ink);
+  }
+  .sub-exp {
+    margin: 8px 0 8px 18px;
+  }
+  .sub-exp-head {
+    font-weight: bold;
+    font-size: 14.2px;
+    line-height: 1.7;
+  }
+  .sub-exp-body {
+    margin: 2px 0 4px 24px;
+    font-size: 13.8px;
+    line-height: 1.65;
+  }
+
+  /* 应用课文（逐行、无表格、无中文参考译文） */
+  .ouyou-title {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 4px 0 10px;
+    line-height: 1.75;
+  }
+  .scene-intro {
+    font-size: 13.5px;
+    color: #333;
+    margin: 8px 0 12px;
+  }
+  .stage-note {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--ink);
+    margin: 14px 0 6px;
+  }
+  .stage-inline {
+    font-weight: bold;
+    font-size: 0.9em;
+    color: var(--ink);
+  }
+  .ouyou-line {
+    display: flex;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 2px 0;
+  }
+  .ouyou-speaker {
+    min-width: 3.8em;
+    flex-shrink: 0;
+    font-weight: bold;
+    text-align: right;
+  }
+
+  /* 练习 */
+  .ex-block {
+    margin: 14px 0 18px;
+    font-size: 14.2px;
+    line-height: 2.0;
+  }
+  .ex-prompt {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .ul {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .img-placeholder {
+    border: 1px dashed #888;
+    background: #fafafa;
+    padding: 8px 12px;
+    margin: 6px 0 10px;
+    font-size: 12.8px;
+    color: #333;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .card-grid.four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card {
+    border: 1px solid #bbb;
+    background: #fff;
+    padding: 6px 8px;
+    text-align: center;
+    line-height: 1.85;
+  }
+  .card .c-lbl {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #444;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .write-line {
+    border-bottom: 1px solid #999;
+    height: 1.9em;
+    margin: 2px 0 6px 26px;
+  }
+
+  /* 生词表 */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    font-size: 13.4px;
+    line-height: 1.55;
+  }
+  .vocab-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 3.5px 0;
+    align-items: baseline;
+  }
+  .vocab-col + .vocab-col {
+    border-left: 1px solid #999;
+    padding-left: 24px;
+  }
+  .vocab-pos {
+    display: inline;
+    font-size: 0.92em;
+    margin: 0 3px;
+    color: #333;
+  }
+  .vocab-zh {
+    color: #222;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+  }
+  /* 生词表重音折线（pa-h: 高音延续不降；pa-d: 高音并在末尾降调折钩） */
+  .pa-h, .pa-d {
+    position: relative;
+    display: inline-block;
+    line-height: 1.25;
+  }
+  .pa-h::before, .pa-d::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1.5px;
+    border-top: 1.2px solid #222;
+  }
+  .pa-d::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -1.5px;
+    height: 0.45em;
+    border-right: 1.2px solid #222;
+  }
+  .vocab-sep {
+    border-top: 1px solid #999;
+    margin: 10px 0 8px;
+  }
+  .verify-note {
+    font-size: 11.8px;
+    color: #555;
+    background: #f5f5f5;
+    border-left: 3px solid #888;
+    padding: 6px 10px;
+    margin-top: 14px;
+    line-height: 1.65;
+  }
+
+  /* A4 打印样式 */
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .toolbar { display: none !important; }
+    .book { max-width: none; margin: 0; gap: 0; }
+    .page {
+      box-shadow: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    .hl, .hl.hl-punc::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .lesson-num, .section-badge, .dialogue-tag {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+
+  /* ===== 批注层（默认隐藏，点击工具栏“显示批注”后出现） ===== */
+  .anno-note,
+  .anno-list {
+    display: none;
+  }
+  .anno-hl,
+  .anno-ink {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    text-decoration: none;
+  }
+  body.show-anno .anno-note {
+    display: inline;
+    color: #1747c8;
+    font-size: 0.78em;
+    line-height: 1.35;
+    font-weight: normal;
+    border-bottom: 1px dotted #1747c8;
+    margin: 0 2px;
+    white-space: normal;
+  }
+  body.show-anno .anno-note.block {
+    display: block;
+    margin: 4px 0 4px 18px;
+  }
+  body.show-anno .anno-hl[data-color="green"] {
+    background: linear-gradient(transparent 55%, #a8f0a0 55%);
+  }
+  body.show-anno .anno-hl[data-color="cyan"] {
+    background: linear-gradient(transparent 55%, #a8ecf7 55%);
+  }
+  body.show-anno .anno-hl[data-color="pink"] {
+    background: linear-gradient(transparent 55%, #f7b6e4 55%);
+  }
+  body.show-anno .anno-hl[data-color="yellow"] {
+    background: linear-gradient(transparent 55%, #fff2a8 55%);
+  }
+  body.show-anno .anno-ink {
+    display: inline;
+    text-decoration: underline wavy #e00000;
+    text-underline-offset: 3px;
+  }
+  body.show-anno .anno-list {
+    display: block;
+    margin: 10px 0 4px 18px;
+    padding: 6px 10px;
+    border-left: 3px solid #1747c8;
+    background: #f7f9ff;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #1747c8;
+  }
+  body.show-anno .anno-list-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+  }
+
+  /* ===== 生词表补充 ===== */
+  .vocab-word { font-weight: normal; }
+  .vocab-dict {
+    font-size: 10.5px;
+    color: #555;
+    margin-left: 4px;
+  }
+  .vocab-sense {
+    font-size: 10.5px;
+    color: #333;
+    margin-left: 3px;
+  }
+  .vocab-note-inline {
+    font-size: 11.5px;
+    color: #1747c8;
+    margin-left: 4px;
+  }
+
+  /* ===== 最终文档外壳 ===== */
+  .doc-toolbar {
+    position: sticky; top: 0; z-index: 200;
+    background: #1f1f1f; color: #fff;
+    padding: 8px 14px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px;
+  }
+  .doc-toolbar .title { font-weight: bold; letter-spacing: .04em; }
+  .doc-toolbar .btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .doc-toolbar button, .doc-toolbar input {
+    background: #3a3a3a; color: #fff; border: 1px solid #666;
+    border-radius: 4px; padding: 4px 9px; font-size: 12.5px;
+  }
+  .doc-toolbar button:hover { background: #555; }
+  .doc-toolbar input { min-width: 180px; }
+  .doc-layout { display: flex; align-items: flex-start; }
+  .doc-toc {
+    position: sticky; top: 48px;
+    width: 220px; max-height: calc(100vh - 60px); overflow: auto;
+    padding: 14px 10px 24px 16px;
+    font-size: 12.5px; line-height: 1.6;
+    border-right: 1px solid #ddd; background: #fafaf8;
+  }
+  .doc-toc a { color: #333; text-decoration: none; display: block; padding: 1px 0; }
+  .doc-toc a:hover { color: #000; background: #eee; }
+  .doc-toc .toc-lesson { font-weight: bold; margin-top: 6px; }
+  .doc-main { flex: 1; min-width: 0; }
+  .doc-main .book { margin-left: auto; margin-right: auto; }
+  body.toc-hidden .doc-toc { display: none; }
+  .search-hit { background: #ffe66d; }
+  @media (max-width: 900px) {
+    .doc-toc { display: none; }
+    .doc-toolbar input { min-width: 120px; }
+  }
+  @media print {
+    .doc-toolbar, .doc-toc { display: none !important; }
+    .doc-layout { display: block; }
+    .doc-main .book { max-width: none; }
+    body.show-anno .anno-note { color: #1747c8; }
+  }
+
+  .doc-toc .toc-sub {
+    font-size: 11.5px;
+    color: #666;
+    padding-left: 14px;
+  }
+  .back-top {
+    display: block;
+    text-align: right;
+    font-size: 11.5px;
+    color: #666;
+    text-decoration: none;
+    margin: 6px 0 0;
+  }
+  .back-top:hover { color: #000; }
+  @media print {
+    .back-top { display: none; }
+  }
+
+  /* 第1课校对补充 */
+  .pt { font-weight: bold; }
+  .footnotes.flex {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2em;
+    row-gap: 0.25em;
+    word-spacing: normal;
+  }
+  .footnotes.flex .fn { white-space: nowrap; }

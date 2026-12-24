@@ -1,0 +1,137 @@
+{
+ "lesson": 2,
+ "pages": [
+  {
+   "pdf_page": 51,
+   "book_page": 32,
+   "free_text": [],
+   "highlights": [],
+   "ink": []
+  },
+  {
+   "pdf_page": 52,
+   "book_page": 33,
+   "free_text": [],
+   "highlights": [],
+   "ink": []
+  },
+  {
+   "pdf_page": 53,
+   "book_page": 34,
+   "free_text": [],
+   "highlights": [],
+   "ink": []
+  },
+  {
+   "pdf_page": 54,
+   "book_page": 35,
+   "free_text": [],
+   "highlights": [
+    {
+     "bbox": [
+      130.7,
+      251.8,
+      150.8,
+      267.8
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      339.8,
+      258.6,
+      378.3,
+      270.6
+     ],
+     "color": "green"
+    }
+   ],
+   "ink": []
+  },
+  {
+   "pdf_page": 55,
+   "book_page": 36,
+   "free_text": [],
+   "highlights": [],
+   "ink": []
+  },
+  {
+   "pdf_page": 56,
+   "book_page": 37,
+   "free_text": [],
+   "highlights": [
+    {
+     "bbox": [
+      148.1,
+      146.3,
+      172.0,
+      163.6
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      74.1,
+      237.5,
+      99.4,
+      255.1
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      72.7,
+      352.2,
+      108.2,
+      370.0
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      118.2,
+      444.0,
+      152.0,
+      462.8
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      147.5,
+      221.2,
+      192.6,
+      235.1
+     ],
+     "color": "#eb5dc1"
+    },
+    {
+     "bbox": [
+      103.3,
+      402.2,
+      136.3,
+      415.0
+     ],
+     "color": "green"
+    },
+    {
+     "bbox": [
+      163.0,
+      404.7,
+      205.9,
+      415.7
+     ],
+     "color": "green"
+    }
+   ],
+   "ink": []
+  },
+  {
+   "pdf_page": 60,
+   "book_page": 41,
+   "free_text": [],
+   "highlights": [],
+   "ink": []
+  }
+ ]
+}

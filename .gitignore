@@ -1,0 +1,6 @@
+build/pages/
+build/pages_anno/
+build/qa/
+build/__pycache__/
+dist/
+*.pdf
