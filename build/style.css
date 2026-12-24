@@ -591,16 +591,22 @@
 
   /* 「注意」标签与正文分两列，正文换行与首行文字左对齐 */
   .grammar-note:has(> .exp-tag-dark:first-child),
+  .grammar-note:has(> .exp-tag:first-child),
   .exp-body:has(> .exp-tag-dark:first-child),
-  .sub-exp-body:has(> .exp-tag-dark:first-child) {
+  .exp-body:has(> .exp-tag:first-child),
+  .sub-exp-body:has(> .exp-tag-dark:first-child),
+  .sub-exp-body:has(> .exp-tag:first-child) {
     position: relative;
     text-indent: 0;
     margin-left: 1.1em;
     padding-left: 3.3em;
   }
   .grammar-note > .exp-tag-dark:first-child,
+  .grammar-note > .exp-tag:first-child,
   .exp-body > .exp-tag-dark:first-child,
-  .sub-exp-body > .exp-tag-dark:first-child {
+  .exp-body > .exp-tag:first-child,
+  .sub-exp-body > .exp-tag-dark:first-child,
+  .sub-exp-body > .exp-tag:first-child {
     position: absolute;
     left: 0;
     top: 3px;
