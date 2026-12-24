@@ -4,3 +4,4 @@ build/qa/
 build/__pycache__/
 dist/
 *.pdf
+jp-cn-elementary.html

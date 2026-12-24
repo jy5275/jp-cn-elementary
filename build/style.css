@@ -540,16 +540,29 @@
   }
 
   /* 应用课文（逐行、无表格、无中文参考译文） */
+  .ouyou-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 4px 0 12px;
+  }
+  .ouyou-header .section-badge {
+    margin: 0;
+    flex-shrink: 0;
+  }
   .ouyou-title {
     font-size: 19px;
     font-weight: bold;
-    margin: 4px 0 10px;
+    margin: 0;
     line-height: 1.75;
+    flex-shrink: 0;
   }
   .scene-intro {
+    flex: 1;
     font-size: 13.5px;
     color: #333;
-    margin: 8px 0 12px;
+    margin: 0;
+    line-height: 1.75;
   }
   .stage-note {
     font-size: 13px;
