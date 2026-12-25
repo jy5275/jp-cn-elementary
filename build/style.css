@@ -479,6 +479,7 @@
   }
   .nan-table td:nth-child(1) { width: 110px; white-space: nowrap; }
   .nan-table td:nth-child(2) { width: 115px; text-align: center; white-space: nowrap; }
+  .nan-table.verb-table td { text-align: left; }
   .nan-table.notice-table { table-layout: fixed; }
   .nan-table.notice-table td { width: 25%; text-align: center; }
   .nan-table.parts-table {
