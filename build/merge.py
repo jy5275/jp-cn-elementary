@@ -62,6 +62,7 @@ def render():
         subs_html = ''.join(
             f'<a class="toc-sub" href="#{k}">{name}</a>'
             for k, name in L['subs']
+            if name != '基本课文'
         )
         toc_items.append(
             f'<div class="toc-lesson"><a href="#lesson{L["n"]:02d}">第{L["n"]}課 {L["title"]}</a>{subs_html}</div>'

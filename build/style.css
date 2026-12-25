@@ -1007,3 +1007,97 @@
     word-spacing: normal;
   }
   .footnotes.flex .fn { white-space: nowrap; }
+
+  /* ===== 第22課 语法解释2〜5・表达4 表格 ===== */
+  .nan-table.conj-table {
+    width: 100%;
+    margin: 8px 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 13.8px;
+    line-height: 1.65;
+  }
+  .grammar-page .nan-table.conj-table,
+  .expr-page .nan-table.conj-table {
+    margin-left: 0;
+    width: 100%;
+  }
+  .nan-table.conj-table td {
+    width: auto;
+    border: 1px solid #222;
+    padding: 4px 10px;
+    background: #fff;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .nan-table.conj-table td.corner {
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  .nan-table.conj-table td.col-name,
+  .nan-table.conj-table td.row-name,
+  .nan-table.conj-table td.row-sub {
+    text-align: center;
+    font-weight: bold;
+    white-space: normal;
+  }
+  .nan-table.conj-table td.col-name,
+  .nan-table.conj-table td.row-name {
+    background: #ededed;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .nan-table.conj-table.conj-verb td:nth-child(1) { width: 16.2%; }
+  .nan-table.conj-table.conj-verb td:nth-child(2) { width: 12.1%; }
+  .nan-table.conj-table.conj-verb td:nth-child(3) { width: 35.6%; }
+  .nan-table.conj-table.conj-verb td:nth-child(4) { width: 36.1%; }
+  .nan-table.conj-table.conj-ari td:nth-child(1) { width: 61.4%; }
+  .nan-table.conj-table.conj-ari td:nth-child(2) { width: 38.6%; }
+  .nan-table.conj-table.conj-adj td:nth-child(1) { width: 10.4%; }
+  .nan-table.conj-table.conj-adj td:nth-child(2) { width: 7.9%; }
+  .nan-table.conj-table.conj-adj td:nth-child(3) { width: 44.0%; }
+  .nan-table.conj-table.conj-adj td:nth-child(4) { width: 37.7%; }
+  .nan-table.conj-table.conj-parts td:nth-child(1) { width: 25%; }
+  .nan-table.conj-table.conj-parts td:nth-child(2) { width: 25%; }
+  .nan-table.conj-table.conj-parts td:nth-child(3) { width: 50%; }
+  .conj-pair {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 8px 0;
+  }
+  .conj-pair > .nan-table.conj-table.conj-verb {
+    flex: 0 0 64.2%;
+    width: 64.2%;
+    margin: 0;
+  }
+  .conj-pair > .nan-table.conj-table.conj-ari {
+    flex: 0 0 32.9%;
+    width: 32.9%;
+    margin: 0;
+  }
+  .conj-table .cell-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5em;
+  }
+  .conj-table .cell-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .conj-table .cell-right {
+    align-self: flex-end;
+  }
+  .nan-table.conj-table.conj-parts td {
+    text-align: center;
+  }
+  .conj-table .parts-pair {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 2.8em;
+  }
