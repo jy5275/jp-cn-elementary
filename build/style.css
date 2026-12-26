@@ -538,6 +538,25 @@
   .nan-table.kinship-table td { width: auto; text-align: left; white-space: normal; padding: 4px 8px; }
   .nan-table.kinship-table td:nth-child(2),
   .nan-table.kinship-table td:nth-child(4) { white-space: nowrap; }
+  .nan-table.degree-table {
+    margin-left: 0;
+    width: 100%;
+    border: 1px solid #999;
+    font-size: 14px;
+  }
+  .nan-table.degree-table td {
+    width: auto;
+    border: none;
+    padding: 4px 6px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .nan-table.degree-table td.degree-sep {
+    width: 1.8em;
+    padding: 4px 2px;
+  }
+  .nan-table.degree-table .degree-zh { font-size: 0.92em; }
   .nan-table.pattern-table {
     width: 28.2em;
     table-layout: fixed;
@@ -585,21 +604,54 @@
   .nan-table.time-table { margin-left: 0; width: 100%; }
   .nan-table.time-table td { text-align: center; vertical-align: middle; white-space: nowrap; font-size: 12.5px; padding: 4px 3px; }
   .nan-table.time-table .zh-bold { display: block; font-weight: bold; }
-  .calendar-table { margin-left: 0; width: 100%; table-layout: fixed; }
-  .calendar-table th { text-align: center; padding: 4px 2px; font-weight: bold; }
-  .calendar-table td { padding: 0; text-align: center; vertical-align: top; white-space: nowrap; }
-  .calendar-table .cal-num {
-    display: block;
-    background: #bdbdbd;
-    font-weight: bold;
-    line-height: 1.7;
-    padding: 0 2px;
+  .nan-table.calendar-table {
+    margin-left: 0;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
   }
-  .calendar-table .cal-kana {
+  .nan-table.calendar-table th,
+  .nan-table.calendar-table td {
+    width: auto;
+    border: 1px solid #555;
+    padding: 0;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: top;
+    font-weight: normal;
+    background: transparent;
+  }
+  .nan-table.calendar-table .cal-title {
+    padding: 5px 0;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+  .nan-table.calendar-table .cal-weekday-ja {
+    display: block;
+    background: #d4d4d4;
+    padding: 3px 2px 4px;
+    font-weight: bold;
+    line-height: 1.5;
+  }
+  .nan-table.calendar-table .cal-weekday-zh {
+    display: block;
+    padding: 10px 2px;
+  }
+  .nan-table.calendar-table .cal-num {
+    display: block;
+    background: #d4d4d4;
+    padding: 1px 6px;
+    text-align: left;
+    font-weight: bold;
+    line-height: 1.65;
+  }
+  .nan-table.calendar-table .cal-kana {
     display: block;
     font-size: 10.5px;
-    line-height: 1.55;
-    padding: 1px 0;
+    line-height: 1.6;
+    padding: 13px 0 14px;
     white-space: nowrap;
   }
   .month-table td:nth-child(odd) { background: #bdbdbd; font-weight: bold; }
